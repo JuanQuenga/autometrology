@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autometrology"
+version = "0.1.0"
+description = "Calibrated photographic measurement and surface inspection for rigid vehicles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=10.1", "PyYAML>=6", "trimesh>=4.4"]
+
+[project.optional-dependencies]
+vision = ["pycolmap>=3.12"]
+depth = ["torch>=2.3", "torchvision", "transformers>=4.50", "accelerate"]
+ray = ["embreex", "rtree"]
+blender = ["bpy>=4.2"]
+dev = ["pytest>=8", "ruff"]
+all = ["autometrology[vision,depth,ray,blender]"]
+
+[project.scripts]
+autometrology = "autometrology.cli:main"
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["vendor"]
+
+[project.urls]
+Repository = "https://github.com/JuanQuenga/autometrology"

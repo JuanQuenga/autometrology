@@ -1,0 +1,77 @@
+dimensions: {length: 4300, width: 1800, height: 1450, wheelbase: 2600, front_track: 1520, rear_track: 1510, front_od: 650,
+  rear_od: 650}
+symmetry_y: 0
+landmarks:
+  roof: [1200, -600, 1450]
+  nose: [-840, 0, 600]
+  tail: [3460, 0, 780]
+  post: [520, -730, 960]
+mirrors: {roof_r: roof, post_r: post}
+galleries:
+  walk:
+    steering: 0
+    fit_steering: true
+    views:
+      side:
+        image: walk.png
+        camera:
+          size: [960, 640]
+          eye: [-1900, -5570, 2090]
+          target: [1300, 0, 710]
+          focal: 1050
+        marks:
+          roof: [519.535427, 210.207587]
+          nose: [129.001131, 383.072884]
+          tail: [734.5203, 278.774466]
+          post: [423.471074, 312.88243]
+          front_left: [337.158142, 446.735169]
+          front_right: [240.471775, 379.881122]
+          rear_left: [716.76497, 378.292728]
+          rear_right: [575.793035, 333.777421]
+          roof_r: [419.076662, 194.033095]
+          post_r: [316.340332, 274.093194]
+        tracks:
+          seam: [570.285865, 313.122861]
+        rims:
+        - wheel: front_left
+          radius: 220
+          uv: [371.783477, 437.461493]
+        - wheel: front_left
+          radius: 220
+          uv: [353.800613, 406.478423]
+        - wheel: front_left
+          radius: 220
+          uv: [317.92594, 415.081357]
+        - wheel: front_left
+          radius: 220
+          uv: [300.575154, 456.533161]
+        - wheel: front_left
+          radius: 220
+          uv: [320.299666, 487.514409]
+        - wheel: front_left
+          radius: 220
+          uv: [355.597573, 477.084179]
+  detail:
+    steering: 0
+    fit_steering: false
+    views:
+      side:
+        image: detail.png
+        camera:
+          size: [960, 640]
+          eye: [4500, -5170, 1840]
+          target: [1300, 0, 710]
+          focal: 1050
+        marks:
+          roof: [403.423391, 195.897258]
+          nose: [212.082281, 306.12057]
+          tail: [870.970252, 347.6461]
+          post: [290.418872, 282.134403]
+          front_left: [222.921166, 383.251243]
+          front_right: [378.424211, 339.36479]
+          rear_left: [635.510311, 453.204763]
+          rear_right: [737.941941, 385.55134]
+          roof_r: [516.098716, 185.301988]
+          post_r: [436.606809, 255.195605]
+        tracks:
+          seam: [395.735038, 310.394729]
