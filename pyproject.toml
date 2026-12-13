@@ -1,15 +1,17 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "autometrology"
-version = "0.1.0"
+version = "0.2.0"
 description = "Calibrated photographic measurement and surface inspection for rigid vehicles"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=10.1", "PyYAML>=6", "trimesh>=4.4"]
+license = "MIT-advertising"
+license-files = ["LICENSE", "LICENSES/*.txt"]
+authors = [{ name = "Juan Quenga" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=10.1", "PyYAML>=6", "trimesh>=4.4", "threadpoolctl>=3.1"]
 
 [project.optional-dependencies]
 vision = ["pycolmap>=3.12"]

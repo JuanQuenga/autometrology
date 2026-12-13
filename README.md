@@ -1,172 +1,98 @@
 # autometrology
 
-Measure a rigid vehicle or product from real photographs, model it in your preferred CAD or mesh editor, and test the exported geometry against the same cameras. The Python library, CLI and [Agent Skill](SKILL.md) work together. You supply photographs, dimensions, observations and geometry. The tools solve camera parameters and report geometric evidence. Accuracy depends on the measurements, baseline and lens model.
+**Measure a car from photographs. Build the surfaces. Put the model back in the same cameras.**
 
-```text
-real photos → board → marked pixels ──┐
-factory dimensions + shared controls ├→ calibrate → cameras in mm
-optional SfM pose seeds ──────────────┘        │
-                    ┌─────────────────────────┼───────────────────┐
-              triangulate / depth           polar           masks / labels
-                    ↓                         ↓                   │
-              broad sections          wheel measurements          │
-                    └────────→ CAD / mesh editor ←────────────────┘
-                                      ↓ export
-              verify + rayqa + highlights + render → compare / viewer
-                              ↑ iterate per assembly
-```
+[Run the example](#run-the-example) · [Measure your own car](docs/your-car.md) · [Command reference](docs/reference.md) · [Agent skill](SKILL.md) · [Chrysler source](https://github.com/JuanQuenga/chrysler-300c-srt8)
 
-## Install
+![Photo of a silver Chrysler alongside the 2010 model rendered in the solved camera](docs/images/oblique.jpg)
 
-Use Python 3.10+ and Git. From a fresh environment install directly from GitHub.
+A good silhouette can hide a flat door, a misplaced badge or an entire missing wheel. This toolkit gives you a way to find those errors. Start with a walkaround and a few known dimensions. Fit camera positions in millimeters, recover points shared across views, then check the mesh you build in Blender, SolidCraft or another editor.
 
-```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install 'git+https://github.com/JuanQuenga/autometrology.git'
-autometrology --help
-```
+The **Python CLI** handles measurement, projection and inspection. The **[skill](skills/autometrology/SKILL.md)** guides an agent through the decisions. You or your agent identify physical landmarks and build the surfaces. The [2010 Chrysler 300C SRT8](https://github.com/JuanQuenga/chrysler-300c-srt8) is a complete, editable example of that modeling work.
 
-For development or optional engines, clone the repository.
+## Run the example
+
+Use Python 3.10 or newer. These commands use the real photographs in the checkout. The first exercise runs locally on a CPU without a 3D editor, a GPU or model weights.
 
 ```sh
 git clone https://github.com/JuanQuenga/autometrology.git
 cd autometrology
-python -m pip install -e '.[dev,ray]'
-pytest -q
-ruff check .
-ruff format --check .
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+mkdir -p work
+
+autometrology calibrate examples/srt8/observations.yaml work/fit.json
+autometrology overlay work/fit.json deck/profile work/fit.png
+autometrology triangulate work/fit.json work/points.json --tolerance 5
 ```
 
-| Extra | Purpose |
+On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell. Run the examples from the repository root. Open **`work/fit.png`** and follow the short lines between each click and its prediction.
+
+![A cyan ellipse follows each rim. Gold dots are withheld from the camera fit. The long gold mark near the front door is a trim difference.](docs/images/fit.jpg)
+
+| What to look for | Result on this example |
 | --- | --- |
-| core | NumPy, SciPy, Pillow, PyYAML and trimesh. Includes CPU triangle tracing for small meshes. |
-| vision | pycolmap reconstruction from a matched database |
-| depth | PyTorch, torchvision and Transformers for local Depth Pro inference |
-| ray | Embree acceleration via embreex, recommended for dense meshes |
-| blender | Headless bpy / Cycles. Use a Python ABI with an available bpy wheel, e.g. CPython 3.11 on Linux with bpy 4.4. |
-| all | All four runtime extras where supported |
-| dev | pytest and Ruff |
+| Are the two wheels explained by one vehicle frame? | 80 rim picks across four views, one shared steering angle of about 5.29° |
+| Does the projection land on features that were kept out? | The profile’s two handle centers miss by 2.0 and 3.8 px |
+| Where does the model fail? | The badge on the silver car is 65.5 px away from the 2010 position |
+| Can two or more photos locate it? | The reconstructed silver badge is about 586 mm behind the front axle. The red car’s control is at 826 mm |
 
-No photos, weights or HDRIs are bundled. Bring your own licensed files. The optional DA3 adapter accepts an already loaded upstream model. Install that model's own runtime separately.
+The silver LX is a **different car** from the red 2010 used to build the model. Its year is unconfirmed. Look at the door seam in both crops. Moving the whole camera to align that badge would pull the rest of the door out of place.
 
-## Five-minute synthetic check
+![The silver car's badge sits ahead of the door gap. The modeled badge is on the door.](docs/images/badge.jpg)
 
-```sh
-autometrology init vehicle.yaml
-autometrology calibrate vehicle.yaml solved.json
-autometrology triangulate solved.json points.json
-```
+[Open all five comparisons, inputs and residuals →](examples/srt8/README.md)
 
-The [example](examples/vehicle.yaml) contains simulated pixel observations in two galleries with offset initial poses. These commands need no image files. Expect about 12° steering in `walk`, near-zero synthetic RMS and a seam near `[1350, -890, 900]` mm. This checks the math under ideal conditions. Real observations have uncertainty.
+## How to work from a walkaround
 
-## Describe your subject
+| Step | What you supply | What you get |
+| --- | --- | --- |
+| 01 · Record | Oriented photos of one car, wheelbase, tracks and tires | Labeled pixel grids with `board` |
+| 02 · Fit | Corresponding corners, rim arcs and camera guesses | Solved poses, lens parameters, steering and withheld errors with `calibrate` and `overlay` |
+| 03 · Recover | Repeated clicks on the same physical detail | Millimeter points with `triangulate`, wheel coordinates with `polar` and optional depth clouds |
+| 04 · Shape | Shared seams, cross-sections and a modeling tool | Your editable CAD or polygon model |
+| 05 · Check | An aligned mesh, masks and the same cameras | Dimensions, ray depth, silhouette differences, reflections and side-by-side views |
 
-YAML and JSON are interchangeable. Paths resolve from the working directory. Use unique string IDs without slashes. Select views with `gallery/view`. This excerpt illustrates the schema. Use the complete example above for a solvable dataset.
-
-```yaml
-dimensions:
-  length: 4300
-  width: 1800
-  height: 1450
-  wheelbase: 2600
-  front_track: 1520
-  rear_track: 1510
-  front_od: 650
-  rear_od: 650
-symmetry_y: 0
-landmarks:
-  roof: [1200, -600, 1450]
-  post: [520, -730, 960]
-mirrors: {roof_r: roof}
-free: [post]
-galleries:
-  walk:
-    steering: 0
-    fit_steering: true
-    views:
-      side:
-        image: walk.png
-        camera:
-          size: [960, 640]
-          eye: [-1900, -5570, 2090]
-          target: [1300, 0, 710]
-          focal: 1050
-          aspect: 1
-          crop: [0, 0]
-          radial: [0, 0]
-        fit: [eye, rot]
-        marks: {roof: [519.54, 210.21], front_left: [337.16, 446.74]}
-        rims:
-          - {wheel: front_left, radius: 220, offset: 0, uv: [371.78, 437.46]}
-        tracks: {seam: [570.29, 313.12]}
-        mask: side-mask.png
-        zones: {nose: [0, 200, 280, 500]}
-        light: [-1, -2, 3]
-        glints: [[445.1, 330.2]]
-```
-
-- Use millimeters. X increases rearward from the front axle, Y toward vehicle right (passenger side for left-hand drive), Z up from ground. The symmetry plane is Y = `symmetry_y`. Generated IDs are `front_left`, `front_right`, `rear_left`, `rear_right`. Hub heights assume half the supplied ODs. Account for loading and tire compression. For other products omit wheelbase and provide measured 3D landmarks.
-- Give image dimensions after EXIF orientation. Pixel (0,0) is the top-left pixel center. Camera axes are right, down, forward. Supply `target` for a level initial aim or `rot` as a world-to-camera rotation vector in radians. Focal length is in horizontal pixels. Aspect is fy/fx. Crop is principal-point displacement in pixels from the image midpoint. Radial distortion multiplies normalized coordinates by 1 + k1 r² + k2 r⁴.
-- The robust bundle uses known 3D coordinates, mirrors and axle geometry as hard constraints. Only `free` landmarks move. The default per-view fit is eye and rotation. Use `fit: []` to lock a view. Add focal, aspect, crop or radial selectively. Start close to the solution with well-spread, noncoplanar controls. Sparse or ambiguous views need more evidence. Length, width and height are independent verification targets.
-- Supply several rim points per visible arc. Omit `theta` to fit the unknown phase along the circle, or specify degrees from +X toward +Z. Offset is signed mm along the steered +Y axle. Both front wheels share one steering angle per shoot. Track IDs designate homologous pixels for separate triangulation. Poor baselines and failed consensus return null.
-- For optional SfM use `autometrology.calibrate.sfm(database, images, output)` with a matched COLMAP database and existing output directory. Select a returned reconstruction, then call `seed_sfm(spec, reconstruction, controls)` with at least three noncollinear landmark names mapped to SfM XYZ positions. Image names must match. This seeds poses while retaining your intrinsics. Run `calibrate` to refine them.
-
-## Measure and inspect
-
-The following examples assume you supplied the named photos, arrays and meshes. Save output separately from original inputs.
+### Measure a wheel on its own plane
 
 ```sh
-autometrology board sheet.png walk.png detail.png
-autometrology board pick.png walk.png --box 260 370 430 520 --zoom 8 --step 10
-autometrology polar solved.json walk/side front_left 330 wheel.png --offset -80
-autometrology depth solved.json walk/side field.npy cloud.npy --stride 8
-autometrology masks walk.png audit.png --ref side-mask.png --pred qa/walk/side.png --zones zones.yaml
+autometrology polar work/fit.json deck/profile rear_right 272.86 work/wheel.png --offset 120.8
 ```
 
-Grid labels use original pixels. For a crop-local coordinate inside the image, use `board.source_pixel((x,y), box, zoom)` after subtracting the 24 px caption. Polar rows span zero to the chosen radius and columns span one turn. Sample separate planes for rotors, lugs and sidewalls.
+![The photographed rear rim and the same face unwrapped into a strip showing the repeating spokes](docs/images/wheel.jpg)
 
-Depth takes a full-resolution H×W relative Z array or inverse Z with `--inverse`. Use `- cloud.npy --depth-pro path/to/checkpoint` in place of the field and output arguments to infer canonical inverse depth locally. Set a view's `depth_anchors` to a list of visible surface landmark IDs spanning depth, otherwise all marks are used. Fit an affine registration to camera Z or inverse Z, apply the optional mask and back-project to N×3 mm. In Python, `depth.da3(model, images, cameras)` passes rectified RGB frames and calibrated poses in meters to a DA3 inference object and maps predictions back to photo grids. Use equal-sized Pillow images and matching Camera objects. Use clouds only for broad curvature.
+The rim face becomes a strip. Columns advance around the wheel and rows run from center to flange. This makes spoke spacing easy to count. Here **272.86 mm** is the fitted outer lip radius. A nominal 20-inch wheel refers to the bead seat. The two circles differ.
 
-Masks are white foreground on black. Without `--ref`, a simple RGB background-distance key writes `audit.mask.png`. Set `--bg R G B` and `--tolerance` for a controlled backdrop. Hand-correct difficult scenes. The audit shows lifted shadows and tinted background. Zones use rectangular [left, top, right, bottom) bounds. Signed distances sample predicted edges against the nearest reference edge. Positive means excess, negative means shortfall. Inspect MAE and IoU together. Missing edges yield null distances.
+### Check an actual exported mesh
+
+Download [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.1.0/SRT8.glb) into `work/`. Use the accelerated ray backend for this five-million-triangle assembly.
 
 ```sh
-autometrology rayqa solved.json exterior.obj qa --inner cabin.obj
-autometrology highlights solved.json body.obj
-autometrology verify solved.json complete.obj --wheels wheels.yaml --tolerance 2
-autometrology render solved.json walk/side body.obj 'frame-{i}.png'
-autometrology compare review.html walk.png frame-0.png
-autometrology viewer complete.obj inspect.html --colors '#b43333' '#315477'
+python -m pip install -e '.[ray]'
+autometrology verify work/fit.json work/SRT8.glb
+autometrology rayqa work/fit.json work/SRT8.glb work/qa --view deck/profile --backend embree
+autometrology masks examples/srt8/profile.jpg work/audit.png --ref examples/srt8/profile-mask.png --pred work/qa/deck/profile.png --diff work/misses.png
 ```
 
-Export aligned meshes with numeric coordinates in mm, preferably OBJ with split vertices for hard shading edges. The loader applies scene transforms and treats coordinates as mm. Ray QA writes camera-Z arrays (NaN misses) and binary coverage images for every view. It counts interior hits preceding the outer shell, exposed interior rays and missing expected coverage. Supply a solid glazing proxy and accurate expected-coverage masks. Openings and silhouette mismatch can also trigger flags. Glints use world directions **toward** the light and compare half-vectors with interpolated vertex normals in degrees. Misses return null. Missing normals are estimated by trimesh.
+![Orange shows regions only in the traced photo. Cyan shows excess geometry along the upper body.](docs/images/coverage.jpg)
 
-Verification checks axis-aligned extents and both sides independently. Supply `wheels.yaml` mapping each wheel ID to its aligned full tire mesh. Tire centers come from bounding-box midpoints. Missing required measurements or out-of-tolerance dimensions exit 1.
+The raw coverage agrees over **96.80%** of the union. Filling enclosed holes brings the exterior silhouette to **97.21%**. The hand contour spans the openings between spokes. Ray tracing sees through them. The [report](examples/srt8/rays.json) keeps both measurements, plus local errors at the roof, deck, tire, nose and sill.
 
-Set a top-level `rig` or a per-view replacement. Cycles resets its scene, so run in a fresh process. Wall centers, sizes and card positions use **meters**. Wall rotations use XYZ Euler radians. Each card position produces one frame. Leave out the HDRI for black studio, set `zebra: true` for reflection stripes, or set `watts: 0` for environment-only lighting.
+## Start another car
 
-```yaml
-rig:
-  samples: 32
-  threads: 2
-  hdri: environment.hdr
-  paint: [0.24, 0.05, 0.04]
-  walls:
-    - {center: [1, 4, 1.5], size: [9, 0.1, 3]}
-    - {center: [1, 3, 3], size: [9, 2, 0.1]}
-  cards: [[0, -2, 4], [2, -2, 4]]
-  watts: 600
-  zebra: false
-```
+Follow the [field guide](docs/your-car.md) for a first camera fit without a pre-existing mesh. The [reference](docs/reference.md) covers the YAML schema, optional COLMAP and depth workflows, mesh axes, Cycles rendering, normals, a comparison slider and a standalone inspection viewer.
 
-Comparison HTML embeds photo/render pairs with an opacity slider. Treat it as private when photos are restricted. The offline viewer embeds geometry, normals, swatches and MIT-licensed Three.js 0.160.1. Open locally in a WebGL browser, drag to orbit, scroll to zoom and toggle zebra mode. Both inspection renderers use a single finish across the supplied mesh.
+To use a coding agent, give it [SKILL.md](SKILL.md) or copy [the skill folder](skills/autometrology) into its configured skills directory. Make the CLI available in its environment. An example starting brief follows.
 
-## Give the skill to an agent
+> Read the autometrology skill. Inventory my walkaround and dimensions. Pick one car and keep the other galleries separate. Save the clicks and five unused checks. Show me the projected rims before building the panels. After each change, compare every camera and record the largest remaining errors.
 
-Copy [skills/autometrology](skills/autometrology) into a configured skills directory, for example `~/.codex/skills/autometrology` or `.claude/skills/autometrology`. The root [SKILL.md](SKILL.md) is the same standalone instruction file. For T3 Code, Antigravity or another coding agent, attach it or ask the agent to read it in the checkout. Make the CLI available in the agent's environment.
+Contributions are welcome. To run the checks, install `python -m pip install -e '.[dev,ray]'`, then run `python -m pytest -q`, `ruff check .` and `ruff format --check .`.
 
-> Use the autometrology skill on my walkaround. Audit the labels and solve cameras before modeling. Reserve validation views and report per-zone errors after each assembly.
+## Credit and reuse
 
-## License
+> This project uses [autometrology](https://github.com/JuanQuenga/autometrology) by Juan Quenga.
 
-[MIT](LICENSE). The bundled Three.js distribution retains its [own MIT notice](src/autometrology/vendor/THREE-LICENSE). External engines, model weights and reference material have independent licenses.
+Code from 0.2.0 uses [MIT-advertising](LICENSE). Acknowledge use and retain the full notice as described in [CREDITS.md](CREDITS.md). The earlier MIT snapshot retains its original terms.
+
+[OWS Photography](CREDITS.md#silver-srt8-photographs) made the five silver-car photos. Juan Quenga made the mesh, renders and measurement graphics. These materials use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The teaching images are resized, masked, cropped and annotated. Follow the [individual source links and credit instructions](CREDITS.md) when reusing them.

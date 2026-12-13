@@ -6,6 +6,12 @@ from pathlib import Path
 from .board import photo
 
 
+def project_notice():
+    # The generated page carries the license so it travels with the embedded JS.
+    license_text = Path(__file__).with_name("NOTICE.txt").read_text()
+    return "<!-- Created with autometrology by Juan Quenga\n" + license_text + "\n-->\n"
+
+
 def compare(pairs, out):
     def uri(im):
         b = io.BytesIO()
@@ -21,7 +27,9 @@ def compare(pairs, out):
         if x.size != y.size:
             raise ValueError("Comparison requires matching image sizes")
         html += f'<h2>View {i + 1}</h2><div><img alt="Photo" src="{uri(x)}"><img alt="Render" src="{uri(y)}"></div>'
-    Path(out).write_text(html)
+    Path(out).write_text(
+        html.replace("<!doctype html>", "<!doctype html>\n" + project_notice(), 1)
+    )
 
 
 def viewer(mesh, out, colors):
@@ -39,7 +47,12 @@ def viewer(mesh, out, colors):
         encode(mesh.faces.astype("<u4")),
         colors,
     ]
-    template = Path(__file__).with_name("viewer.html").read_text()
+    template = (
+        Path(__file__)
+        .with_name("viewer.html")
+        .read_text()
+        .replace("<!doctype html>", "<!doctype html>\n" + project_notice(), 1)
+    )
     Path(out).write_text(
         template.replace("/*THREE*/", js).replace(
             "/*DATA*/", json.dumps(data).replace("<", r"\u003c")

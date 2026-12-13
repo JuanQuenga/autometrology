@@ -1,0 +1,659 @@
+dimensions: {length: 4998.72, width: 1882.14, height: 1483.36, wheelbase: 3048, front_track: 1600.2, rear_track: 1602.74}
+mesh_frame:
+  units: m
+  up: Y
+  translate_mm: [-863, 0, 0]
+measurement:
+  width_exclude: [Power mirror *, Stepped tread *, Eagle sidewall *]
+  wheels:
+    front_left: [Stepped tread front LH *, Eagle sidewall front LH *]
+    front_right: [Stepped tread front RH *, Eagle sidewall front RH *]
+    rear_left: [Stepped tread rear LH *, Eagle sidewall rear LH *]
+    rear_right: [Stepped tread rear RH *, Eagle sidewall rear RH *]
+hub_heights: {front: 369.4, rear: 353.4}
+landmarks:
+  antenna: [2767.87, -0.0, 1432.72]
+  backlight_foot_rh: [3340.36, 675.59, 1090.63]
+  backlight_peak_rh: [2819.15, 593.69, 1339.02]
+  exhaust_rh: [4042.54, 519.64, 294.28]
+  fog_rh: [-695.14, 650.2, 315.81]
+  front_handle_end_rh: [1775.41, 913.34, 913.46]
+  front_handle_lead_rh: [1528.12, 909.95, 905.09]
+  front_handle_rh: [1653.0, 929.0, 916.0]
+  front_post_lower_rh: [1773.11, 806.34, 1025.89]
+  front_post_upper_rh: [1857.18, 662.86, 1357.7]
+  grille_base_rh: [-843.92, 294.78, 474.58]
+  grille_top_rh: [-753.96, 355.51, 757.49]
+  head_corner_rh: [-586.22, 763.6, 681.88]
+  head_inner_bottom_rh: [-695.05, 415.85, 630.17]
+  head_inner_top_rh: [-664.41, 431.91, 782.39]
+  head_outer_top_rh: [-594.23, 710.33, 781.94]
+  hemi_rh: [826.0, 930.0, 560.0]
+  hood_seal: [-807.96, -0.0, 771.21]
+  lamp_at_badge_rh: [3929.31, 641.04, 867.22]
+  lamp_crease_rh: [3723.77, 826.27, 950.42]
+  lamp_inner_foot_rh: [3963.0, 626.0, 733.0]
+  lamp_rear_foot_rh: [3850.68, 832.8, 733.0]
+  lamp_side_foot_rh: [3800.0, 840.49, 733.0]
+  lamp_top_inner_rh: [3846.0, 665.5, 1066.3]
+  lamp_top_outer_rh: [3771.99, 739.0, 1061.0]
+  mirror_rh: [1014.58, 928.98, 1088.04]
+  mirror_tip_rh: [1050.17, 1030.41, 1097.53]
+  park_inner_rh: [4096.7, 363.14, 603.46]
+  park_outer_rh: [4025.93, 684.7, 600.54]
+  plate_well_bottom_rh: [4101.06, 290.98, 455.37]
+  plate_well_top_rh: [4092.73, 309.75, 635.31]
+  projector_rh: [-569.68, 670.18, 698.97]
+  quarter_window_rh: [2814.59, 797.65, 1056.42]
+  rear_handle_end_rh: [2792.29, 889.76, 944.05]
+  rear_handle_lead_rh: [2543.53, 891.1, 938.37]
+  rear_handle_rh: [2667.0, 902.0, 947.0]
+  rear_post_lower_rh: [1952.02, 802.31, 1032.08]
+  rear_post_upper_rh: [2017.33, 657.77, 1356.74]
+  rear_sash_elbow_rh: [2517.73, 682.39, 1321.0]
+  reflector_rh: [-584.38, 508.43, 694.69]
+  rocker_aft_rh: [2547.23, 868.78, 274.97]
+  rocker_forward_rh: [686.83, 885.06, 257.57]
+  rocker_joint_rh: [1826.64, 906.97, 284.74]
+  sash_elbow_rh: [1306.65, 669.78, 1308.65]
+  sash_start_rh: [813.48, 833.21, 980.1]
+  side_marker_rh: [-594.77, 803.8, 522.56]
+  srt8_end_rh: [3946.0, 596.0, 864.0]
+  srt8_rh: [3961.0, 524.0, 867.0]
+  srt8_start_rh: [3974.0, 453.0, 870.0]
+  strip_end_rh: [2529.96, 914.82, 629.86]
+  strip_joint_rh: [1819.24, 935.83, 612.52]
+  strip_start_rh: [667.61, 922.35, 584.68]
+  tail_wing_tip_rh: [3960.98, 246.2, 987.57]
+  trunk_corner_rh: [3972.63, 623.3, 717.08]
+  trunk_foot: [3975.1, 0.0, 717.75]
+  trunk_seal: [3995.0, 0.0, 971.0]
+  washer_rh: [130.68, 279.32, 987.56]
+  windshield_foot_rh: [705.57, 798.07, 985.02]
+  windshield_peak_rh: [1218.38, 625.94, 1355.6]
+mirrors: {fog_lh: fog_rh, reflector_lh: reflector_rh, projector_lh: projector_rh, head_outer_top_lh: head_outer_top_rh,
+  head_inner_top_lh: head_inner_top_rh, washer_lh: washer_rh, windshield_foot_lh: windshield_foot_rh, windshield_peak_lh: windshield_peak_rh,
+  mirror_lh: mirror_rh, mirror_tip_lh: mirror_tip_rh, grille_top_lh: grille_top_rh, grille_base_lh: grille_base_rh,
+  lamp_top_inner_lh: lamp_top_inner_rh, lamp_inner_foot_lh: lamp_inner_foot_rh, park_inner_lh: park_inner_rh, park_outer_lh: park_outer_rh,
+  exhaust_lh: exhaust_rh, backlight_foot_lh: backlight_foot_rh, backlight_peak_lh: backlight_peak_rh, tail_wing_tip_lh: tail_wing_tip_rh}
+galleries:
+  deck:
+    steering: 4.5
+    fit_steering: true
+    views:
+      front:
+        image: examples/srt8/front.jpg
+        camera:
+          size: [1440, 960]
+          eye: [-8970, 2790, 1320]
+          rot: [1.0942, -1.4668, 1.3735]
+          focal: 3980
+          crop: [-19.5, 0.5]
+          radial: [0.0, 0]
+        fit: [eye, rot, focal]
+        marks:
+          hood_seal: [890.0, 499.0]
+          grille_top_rh: [724.0, 508.0]
+          fog_rh: [582.0, 719.0]
+          fog_lh: [1163.0, 695.0]
+          projector_rh: [558.0, 533.0]
+          reflector_rh: [637.0, 529.0]
+          reflector_lh: [1082.0, 520.0]
+          projector_lh: [1152.0, 518.0]
+          head_inner_top_rh: [680.0, 490.0]
+          head_outer_top_rh: [542.0, 490.0]
+          head_outer_top_lh: [1162.0, 477.0]
+          head_inner_top_lh: [1064.0, 481.0]
+          side_marker_rh: [488.0, 616.0]
+          washer_rh: [642.0, 383.0]
+          washer_lh: [879.0, 375.0]
+          windshield_foot_lh: [994.0, 363.0]
+          windshield_peak_rh: [395.0, 224.0]
+          windshield_peak_lh: [870.0, 218.0]
+          mirror_rh: [301.0, 335.0]
+          mirror_lh: [1009.0, 322.0]
+          mirror_tip_rh: [266.0, 333.0]
+          mirror_tip_lh: [1036.0, 313.0]
+          front_post_upper_rh: [333.0, 223.0]
+          quarter_window_rh: [221.0, 330.0]
+          strip_start_rh: [324.0, 544.0]
+          strip_end_rh: [202.0, 480.0]
+          rocker_joint_rh: [246.0, 632.0]
+          rocker_forward_rh: [343.0, 685.0]
+        holdout:
+          hemi_rh: &id003 [336.0, 553.0]
+          grille_top_lh: [1054.0, 503.0]
+          grille_base_lh: [1019.0, 647.0]
+          grille_base_rh: [767.0, 656.0]
+          head_inner_bottom_rh: [691.0, 578.0]
+          windshield_foot_rh: [356.0, 379.0]
+          sash_start_rh: [340.0, 380.0]
+          front_handle_rh: &id001 [247.0, 396.0]
+          rear_handle_rh: &id002 [192.0, 373.0]
+          strip_joint_rh: &id004 [239.0, 505.0]
+        tracks:
+          front_handle_rh: *id001
+          rear_handle_rh: *id002
+          hemi_rh: *id003
+          strip_joint_rh: *id004
+        rims:
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [353, 658]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [359, 595]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [369, 560]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [386, 540]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [406, 551]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [424, 612]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [428, 662]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [421, 733]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [411, 763]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [389, 786]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [371, 773]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [359, 729]
+      oblique:
+        image: examples/srt8/oblique.jpg
+        camera:
+          size: [1440, 960]
+          eye: [-7860, 10740, 1380]
+          rot: [0.6881, -1.8404, 1.7753]
+          focal: 4000
+          crop: [0.5, 0.5]
+          radial: [0.0, 0]
+        fit: [eye, rot, focal]
+        marks:
+          hood_seal: [1268.0, 553.0]
+          grille_top_rh: [1191.0, 560.0]
+          fog_rh: [1119.0, 711.0]
+          projector_rh: [1081.0, 582.0]
+          reflector_rh: [1113.0, 579.0]
+          head_inner_top_rh: [1151.0, 553.0]
+          head_outer_top_rh: [1081.0, 554.0]
+          head_inner_bottom_rh: [1161.0, 602.0]
+          head_corner_rh: [1066.0, 588.0]
+          side_marker_rh: [1058.0, 641.0]
+          washer_rh: [977.0, 478.0]
+          windshield_foot_rh: [736.0, 481.0]
+          windshield_peak_rh: [651.0, 364.0]
+          mirror_rh: [636.0, 451.0]
+          mirror_tip_rh: [606.0, 447.0]
+          sash_start_rh: [711.0, 480.0]
+          sash_elbow_rh: [620.0, 374.0]
+          front_post_upper_rh: [507.0, 362.0]
+          front_post_lower_rh: [491.0, 461.0]
+          rear_post_lower_rh: [458.0, 459.0]
+          rear_post_upper_rh: [472.0, 363.0]
+          quarter_window_rh: [284.0, 450.0]
+          rear_sash_elbow_rh: [365.0, 376.0]
+          front_handle_lead_rh: [527.0, 498.0]
+          front_handle_end_rh: [474.0, 498.0]
+          rear_handle_lead_rh: [321.0, 484.0]
+          rear_handle_end_rh: [273.0, 480.0]
+          strip_start_rh: [721.0, 605.0]
+          strip_end_rh: [322.0, 577.0]
+          rocker_forward_rh: [722.0, 710.0]
+          rocker_aft_rh: [317.0, 669.0]
+          backlight_foot_rh: [217.0, 440.0]
+          lamp_crease_rh: [110.0, 475.0]
+          lamp_side_foot_rh: [99.0, 530.0]
+        holdout:
+          hemi_rh: &id007 [739.0, 614.0]
+          grille_base_rh: [1219.0, 660.0]
+          rocker_joint_rh: [458.0, 691.0]
+          windshield_peak_lh: [887.0, 366.0]
+          front_handle_rh: &id005 [501.0, 498.0]
+          rear_handle_rh: &id006 [297.0, 483.0]
+          strip_joint_rh: &id008 [461.0, 585.0]
+        tracks:
+          front_handle_rh: *id005
+          rear_handle_rh: *id006
+          hemi_rh: *id007
+          strip_joint_rh: *id008
+        rims:
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [811, 686]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [819, 642]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [839, 613]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [881, 596]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [923, 605]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [945, 633]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [959, 681]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [950, 722]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [930, 753]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [891, 772]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [851, 759]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [823, 730]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [167, 649]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [174, 609]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [192, 581]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [217, 567]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [240, 574]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [261, 600]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [271, 642]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [264, 679]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [246, 708]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [219, 719]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [192, 708]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [175, 676]
+      profile:
+        image: examples/srt8/profile.jpg
+        camera:
+          size: [1440, 960]
+          eye: [2280, 8100, 1500]
+          rot: [0.0954, 2.247, -2.1223]
+          focal: 2110
+          crop: [0.5, 0.5]
+          radial: [0.092, 0]
+        fit: [eye, rot, focal]
+        marks:
+          side_marker_rh: [1358.0, 633.0]
+          mirror_rh: [912.0, 487.0]
+          sash_start_rh: [971.0, 507.0]
+          front_post_upper_rh: [679.0, 409.0]
+          front_post_lower_rh: [704.0, 498.0]
+          rear_post_lower_rh: [658.0, 495.0]
+          rear_post_upper_rh: [640.0, 411.0]
+          quarter_window_rh: [414.0, 491.0]
+          front_handle_lead_rh: [779.0, 537.0]
+          front_handle_end_rh: [711.0, 535.0]
+          rear_handle_lead_rh: [493.0, 529.0]
+          rear_handle_end_rh: [421.0, 528.0]
+          strip_start_rh: [1024.0, 621.0]
+          strip_end_rh: [500.0, 617.0]
+          rocker_joint_rh: [697.0, 711.0]
+          rocker_forward_rh: [1010.0, 713.0]
+          rocker_aft_rh: [492.0, 715.0]
+          antenna: [440.0, 386.0]
+          backlight_foot_rh: [259.0, 485.0]
+          lamp_top_inner_rh: [121.0, 491.0]
+          lamp_crease_rh: [149.0, 538.0]
+          lamp_side_foot_rh: [124.0, 589.0]
+        holdout:
+          hemi_rh: &id011 [1041.0, 626.0]
+          front_handle_rh: &id009 [745.0, 534.0]
+          rear_handle_rh: &id010 [457.0, 529.0]
+          strip_joint_rh: &id012 [699.0, 619.0]
+        tracks:
+          front_handle_rh: *id009
+          rear_handle_rh: *id010
+          hemi_rh: *id011
+          strip_joint_rh: *id012
+        rims:
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1134, 680]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1145, 638]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1160, 622]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1206, 604]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1249, 618]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1270, 641]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1280, 681]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1270, 718]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1244, 745]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1206, 756]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1166, 743]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1141, 715]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [267, 701]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [275, 662]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [295, 635]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [345, 619]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [394, 634]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [414, 660]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [425, 691]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [417, 725]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [386, 760]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [342, 774]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [301, 760]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [277, 731]
+        mask: examples/srt8/profile-mask.png
+        zones:
+          deck: [42, 455, 247, 613]
+          roof: [425, 340, 890, 429]
+          front: [1290, 512, 1420, 758]
+          sill: [485, 695, 1060, 792]
+          rear_tire: [250, 715, 441, 829]
+      rear:
+        image: examples/srt8/rear.jpg
+        camera:
+          size: [1440, 960]
+          eye: [9300, 3300, 1620]
+          rot: [1.043, 1.607, -1.485]
+          focal: 3020
+          crop: [-9.5, -78.5]
+          radial: [0.075, 0]
+        fit: [eye, rot, focal]
+        marks:
+          lamp_top_inner_rh: [725.0, 390.0]
+          lamp_top_outer_rh: [768.0, 394.0]
+          lamp_crease_rh: [817.0, 452.0]
+          lamp_inner_foot_rh: [681.0, 566.0]
+          lamp_side_foot_rh: [808.0, 557.0]
+          lamp_rear_foot_rh: [790.0, 566.0]
+          lamp_top_inner_lh: [179.0, 379.0]
+          lamp_inner_foot_lh: [167.0, 540.0]
+          trunk_seal: [404.0, 429.0]
+          srt8_rh: [633.0, 495.0]
+          srt8_start_rh: [598.0, 492.0]
+          srt8_end_rh: [668.0, 494.0]
+          park_inner_rh: [531.0, 635.0]
+          park_inner_lh: [227.0, 618.0]
+          park_outer_rh: [691.0, 638.0]
+          park_outer_lh: [118.0, 605.0]
+          exhaust_rh: [608.0, 793.0]
+          exhaust_lh: [179.0, 750.0]
+          backlight_foot_rh: [817.0, 360.0]
+          backlight_foot_lh: [295.0, 349.0]
+          backlight_peak_rh: [872.0, 237.0]
+          quarter_window_rh: [949.0, 351.0]
+          rear_post_lower_rh: [1091.0, 335.0]
+          rear_post_upper_rh: [1012.0, 211.0]
+          front_post_upper_rh: [1035.0, 208.0]
+          front_post_lower_rh: [1099.0, 334.0]
+          rear_handle_lead_rh: [1042.0, 393.0]
+          rear_handle_end_rh: [998.0, 405.0]
+          strip_end_rh: [1051.0, 527.0]
+          rocker_joint_rh: [1142.0, 619.0]
+          rocker_aft_rh: [1034.0, 668.0]
+        holdout:
+          hemi_rh: &id015 [1270.0, 456.0]
+          backlight_peak_lh: [430.0, 230.0]
+          antenna: [656.0, 202.0]
+          plate_well_top_rh: [507.0, 607.0]
+          plate_well_bottom_rh: [501.0, 694.0]
+          tail_wing_tip_rh: [500.0, 422.0]
+          tail_wing_tip_lh: [318.0, 418.0]
+          mirror_rh: [1219.0, 294.0]
+          mirror_tip_rh: [1260.0, 295.0]
+          trunk_foot: [407.0, 560.0]
+          front_handle_rh: &id013 [1156.0, 376.0]
+          rear_handle_rh: &id014 [1019.0, 399.0]
+          strip_joint_rh: &id016 [1149.0, 494.0]
+        tracks:
+          front_handle_rh: *id013
+          rear_handle_rh: *id014
+          hemi_rh: *id015
+          strip_joint_rh: *id016
+        rims:
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1306, 480]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1314, 426]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1320, 412]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1329, 429]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1334, 478]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1334, 542]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1324, 585]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1312, 544]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [942, 659]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [952, 586]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [965, 561]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [984, 554]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1006, 569]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1018, 617]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1023, 666]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1017, 731]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1004, 773]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [978, 802]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [960, 786]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [945, 745]
+      lamp:
+        image: examples/srt8/lamp.jpg
+        camera:
+          size: [1440, 960]
+          eye: [7457, -1502, 1280]
+          rot: [1.5126, 0.864, -0.7736]
+          focal: 5390
+          crop: [0.5, -101.5]
+          radial: [0.0, 0]
+        fit: [eye, rot]
+        marks:
+          lamp_top_inner_rh: [785.0, 83.0]
+          lamp_top_outer_rh: [841.0, 89.0]
+          lamp_inner_foot_rh: [790.0, 600.0]
+          lamp_side_foot_rh: [983.0, 567.0]
+          trunk_seal: [18.0, 244.0]
+          tail_wing_tip_rh: [315.0, 211.0]
+          srt8_rh: [702.0, 418.0]
+          srt8_start_rh: [626.0, 424.0]
+          srt8_end_rh: [782.0, 414.0]
+          park_inner_rh: [590.0, 888.0]
+          park_outer_rh: [936.0, 825.0]
+        holdout:
+          lamp_rear_foot_rh: [835.0, 615.0]
+          lamp_crease_rh: [920.0, 245.0]
+          lamp_at_badge_rh: [819.0, 416.0]
+          trunk_corner_rh: [786.0, 617.0]
+        tracks: {}

@@ -1,13 +1,15 @@
 """Chunked nearest-hit rendering. Misses are NaN, camera-space Z is in mm."""
 
 import numpy as np
-import trimesh
+from scipy.ndimage import binary_fill_holes
 
+from . import mesh
 from .masks import score
 
 
-def load(path):
-    return trimesh.load_scene(path, process=False, allow_remote=False).to_geometry()
+def load(path, frame=None):
+    """Load one aligned surface for ray tracing or a single-finish inspection."""
+    return mesh.load(path, frame)
 
 
 class Tracer:
@@ -77,6 +79,11 @@ def audit(outer, inner=None, expected=None, zones=None):
     report = {"visible": int(hit.sum())}
     if expected is not None:
         report["outline"] = score(expected, hit, zones)
+        # Coverage includes the gaps between spokes. A hand-traced outer
+        # contour normally does not, so always provide a separate filled test.
+        report["exterior"] = score(
+            binary_fill_holes(expected), binary_fill_holes(hit), zones
+        )
         report["daylight"] = int((expected & ~hit).sum())
     if inner is not None:
         report["poke"] = int((inner < outer).sum())

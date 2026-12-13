@@ -9,6 +9,7 @@ from PIL import Image
 from . import board, depth, highlights, masks, polar, rayqa, studio, verify, viewer
 from .calibrate import anchors, calibrate, views
 from .optics import camera
+from .overlay import overlay
 from .triangulate import triangulate
 
 
@@ -45,6 +46,13 @@ def parser():
     a("--zoom", type=int, default=1)
     a("--step", type=int, default=100)
     command("calibrate", "Jointly fit all galleries", "spec", "out")
+    command(
+        "overlay",
+        "Draw fit observations and checks on the photo",
+        "spec",
+        "view",
+        "out",
+    )("--no-legend", action="store_true")
     command("triangulate", "Reconstruct named tracks", "spec", "out")(
         "--tolerance", type=float, default=3
     )
@@ -67,6 +75,7 @@ def parser():
     )
     a("--ref")
     a("--pred")
+    a("--diff", help="Save observed-only orange and predicted-only cyan pixels")
     a("--zones")
     a("--bg", nargs=3, type=int, default=[255] * 3)
     a("--tolerance", type=float, default=30)
@@ -75,6 +84,11 @@ def parser():
     )
     a = command("rayqa", "Trace all cameras to a directory", "spec", "mesh", "out")
     a("--inner")
+    a(
+        "--view",
+        action="append",
+        help="Trace only this gallery/view. Repeat for a subset.",
+    )
     a("--backend", choices=["auto", "numpy", "embree"], default="auto")
     command("highlights", "Glint normal errors in degrees", "spec", "mesh")
     command(
@@ -91,9 +105,9 @@ def parser():
     a = command("verify", "Test mesh extents and optional tire meshes", "spec", "mesh")
     a("--wheels", help="YAML map of wheel IDs to meshes")
     a("--tolerance", type=float, default=2)
-    command("viewer", "Build a self-contained HTML viewer", "mesh", "out")(
-        "--colors", nargs="+", default=["#be4437", "#e3e4e6", "#345676"]
-    )
+    a = command("viewer", "Build a self-contained HTML viewer", "mesh", "out")
+    a("--spec", help="Read mesh_frame from a project file")
+    a("--colors", nargs="+", default=["#be4437", "#e3e4e6", "#345676"])
     return p
 
 
@@ -111,7 +125,8 @@ def run(a):
     if cmd == "board":
         return board.board(a.images, box=a.box, zoom=a.zoom, step=a.step).save(a.out)
     if cmd == "viewer":
-        return viewer.viewer(rayqa.load(a.mesh), a.out, a.colors)
+        frame = read(a.spec).get("mesh_frame") if a.spec else None
+        return viewer.viewer(rayqa.load(a.mesh, frame), a.out, a.colors)
     if cmd == "compare":
         if len(a.images) % 2:
             raise ValueError("Provide photo/render pairs")
@@ -119,25 +134,33 @@ def run(a):
     if cmd == "masks":
         im = board.photo(a.image)
         m = mask(a.ref) if a.ref else masks.extract(im, a.bg, a.tolerance)
+        if m.shape != im.size[::-1]:
+            raise ValueError("Image and mask sizes must match")
+        if a.diff and not a.pred:
+            raise ValueError("--diff needs --pred")
         if not a.ref:
             Image.fromarray(m).save(str(Path(a.out).with_suffix(".mask.png")))
         masks.audit(im, m).save(a.out)
         if a.pred:
-            report(masks.score(m, mask(a.pred), read(a.zones) if a.zones else None))
+            pred = mask(a.pred)
+            if a.diff:
+                masks.difference(im, m, pred).save(a.diff)
+            report(masks.score(m, pred, read(a.zones) if a.zones else None))
         return
     s = read(a.spec)
     if cmd == "calibrate":
         return report(calibrate(s), a.out)
+    if cmd == "overlay":
+        return overlay(s, a.view, not a.no_legend).save(a.out)
     if cmd == "verify":
-        wheels = (
-            {k: rayqa.load(v) for k, v in read(a.wheels).items()} if a.wheels else None
-        )
-        data = verify.verify(
-            s["dimensions"], verify.measure(rayqa.load(a.mesh), wheels), a.tolerance
-        )
+        actual = verify.assembly(a.mesh, s, read(a.wheels) if a.wheels else None)
+        data = verify.verify(s["dimensions"], actual, a.tolerance)
         report(data)
         return int(not all(r["passed"] for r in data.values()))
+    frame = s.get("mesh_frame")
     vs = views(s)
+    if cmd == "rayqa" and a.view:
+        vs = {k: vs[k] for k in a.view}
     cams = {k: camera(v["camera"]) for k, v in vs.items()}
     if cmd == "triangulate":
         tracks = {}
@@ -148,7 +171,7 @@ def run(a):
             {n: triangulate(cams, t, a.tolerance) for n, t in tracks.items()}, a.out
         )
     if cmd in ("highlights", "rayqa"):
-        tr = rayqa.Tracer(rayqa.load(a.mesh), getattr(a, "backend", "auto"))
+        tr = rayqa.Tracer(rayqa.load(a.mesh, frame), getattr(a, "backend", "auto"))
         if cmd == "highlights":
             return report(
                 {
@@ -157,7 +180,7 @@ def run(a):
                     if v.get("glints")
                 }
             )
-        inner = rayqa.Tracer(rayqa.load(a.inner), a.backend) if a.inner else None
+        inner = rayqa.Tracer(rayqa.load(a.inner, frame), a.backend) if a.inner else None
         results = {}
         for k, c in cams.items():
             path = Path(a.out) / k
@@ -179,7 +202,10 @@ def run(a):
     c = cams[a.view]
     if cmd == "render":
         return studio.render(
-            rayqa.load(a.mesh), c, Path(a.out).resolve(), v.get("rig", s.get("rig", {}))
+            rayqa.load(a.mesh, frame),
+            c,
+            Path(a.out).resolve(),
+            v.get("rig", s.get("rig", {})),
         )
     p = anchors(s)
     if cmd == "depth":

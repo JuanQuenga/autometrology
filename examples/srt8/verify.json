@@ -1,0 +1,37 @@
+{
+  "length": {
+    "mm": 4998.753547668457,
+    "error_mm": 0.03354766845677659,
+    "passed": true
+  },
+  "width": {
+    "mm": 1882.0085525512695,
+    "error_mm": -0.1314474487305688,
+    "passed": true
+  },
+  "height": {
+    "mm": 1483.3503070281324,
+    "error_mm": -0.009692971867480082,
+    "passed": true
+  },
+  "left_wheelbase": {
+    "mm": 3047.913998365402,
+    "error_mm": -0.08600163459777832,
+    "passed": true
+  },
+  "right_wheelbase": {
+    "mm": 3048.023983836174,
+    "error_mm": 0.02398383617401123,
+    "passed": true
+  },
+  "front_track": {
+    "mm": 1600.8116900920868,
+    "error_mm": 0.6116900920867465,
+    "passed": true
+  },
+  "rear_track": {
+    "mm": 1604.6348810195923,
+    "error_mm": 1.894881019592276,
+    "passed": true
+  }
+}

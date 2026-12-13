@@ -21,7 +21,7 @@ def cli(monkeypatch):
 def test_cli(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     run = cli(monkeypatch)
-    subprocess.run(["autometrology", "init"], check=True)
+    subprocess.run([sys.executable, "-m", "autometrology.cli", "init"], check=True)
     with pytest.raises(SystemExit):
         run("init")
     run("calibrate vehicle.yaml result.json")
@@ -32,6 +32,8 @@ def test_cli(tmp_path, monkeypatch):
     Image.new("RGB", (960, 640), "white").save("walk.png")
     run("board sheet.png walk.png --box 0 0 30 30 --zoom 4")
     assert Image.open("sheet.png").size == (120, 144)
+    run("overlay result.json walk/side check.png")
+    assert Image.open("check.png").size == (960, 640)
     run("polar result.json walk/side front_left 300 disc.png")
     run("masks walk.png audit.png")
     run("compare compare.html walk.png walk.png")
@@ -66,6 +68,7 @@ def test_mesh_cli(tmp_path, monkeypatch):
         "WebGLRenderer" in html and "/*DATA*/" not in html and "<script src" not in html
     )
     assert "Zebra" in html
+    assert "Created with autometrology by Juan Quenga" in html
 
 
 def test_init_json(tmp_path, monkeypatch):

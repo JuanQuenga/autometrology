@@ -1,0 +1,225 @@
+dimensions: {length: 4998.72, width: 1882.14, height: 1483.36, wheelbase: 3048, front_track: 1600.2, rear_track: 1602.74}
+hub_heights: {front: 369.4, rear: 353.4}
+galleries:
+  deck:
+    steering: 4.5
+    fit_steering: true
+    views:
+      oblique:
+        image: examples/srt8/oblique.jpg
+        camera:
+          eye: [-7400, 10200, 1400]
+          target: [1350, 150, 925]
+          size: [1440, 960]
+          focal: 3900
+        rims:
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [811, 686]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [819, 642]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [839, 613]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [881, 596]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [923, 605]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [945, 633]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [959, 681]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [950, 722]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [930, 753]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [891, 772]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [851, 759]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [823, 730]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [167, 649]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [174, 609]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [192, 581]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [217, 567]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [240, 574]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [261, 600]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [271, 642]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [264, 679]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [246, 708]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [219, 719]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [192, 708]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [175, 676]
+        tracks:
+          front_handle_rh: [501.0, 498.0]
+          rear_handle_rh: [297.0, 483.0]
+          hemi_rh: [739.0, 614.0]
+          strip_joint_rh: [461.0, 585.0]
+      profile:
+        image: examples/srt8/profile.jpg
+        camera:
+          eye: [2250, 8250, 1500]
+          target: [1600, 0, 1025]
+          size: [1440, 960]
+          focal: 2160
+        rims:
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1134, 680]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1145, 638]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1160, 622]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1206, 604]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1249, 618]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1270, 641]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1280, 681]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1270, 718]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1244, 745]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1206, 756]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1166, 743]
+        - wheel: front_right
+          radius: 272.86
+          offset: 120.8
+          uv: [1141, 715]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [267, 701]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [275, 662]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [295, 635]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [345, 619]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [394, 634]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [414, 660]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [425, 691]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [417, 725]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [386, 760]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [342, 774]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [301, 760]
+        - wheel: rear_right
+          radius: 272.86
+          offset: 120.8
+          uv: [277, 731]
+        tracks:
+          front_handle_rh: [745.0, 534.0]
+          rear_handle_rh: [457.0, 529.0]
+          hemi_rh: [1041.0, 626.0]
+          strip_joint_rh: [699.0, 619.0]

@@ -42,3 +42,14 @@ def score(ref, pred, zones=None):
             "samples": len(e),
         }
     return result
+
+
+def difference(image, ref, pred):
+    """Coverage check on the same grid. Orange missing, cyan extra, white shared edge."""
+    if ref.shape != pred.shape or ref.shape != image.size[::-1]:
+        raise ValueError("Image and mask sizes must match")
+    a = np.array(image, dtype=float) * 0.52
+    a[edge(ref) & edge(pred)] = [247, 245, 229]
+    a[ref & ~pred] = [255, 142, 40]
+    a[pred & ~ref] = [33, 235, 221]
+    return Image.fromarray(a.astype("uint8"))

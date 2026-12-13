@@ -1,0 +1,133 @@
+{
+  "front": {
+    "original": [
+      2128,
+      1419
+    ],
+    "sha256": "66e1a8578c51fadb8fada8417da77bd4a878a0344992ad0bd18c56461a3e35d4",
+    "resized": [
+      1440,
+      960
+    ],
+    "crop": [
+      0,
+      0,
+      1440,
+      960
+    ],
+    "privacy_xyxy_inclusive": [
+      [
+        832,
+        665,
+        978,
+        749
+      ]
+    ]
+  },
+  "oblique": {
+    "original": [
+      2025,
+      1350
+    ],
+    "sha256": "4f7206dc55586f21c640cfe799bb59e4ee39256b35bd1d2a368686b8dc574dbc",
+    "resized": [
+      1440,
+      960
+    ],
+    "crop": [
+      0,
+      0,
+      1440,
+      960
+    ],
+    "privacy_xyxy_inclusive": [
+      [
+        1252,
+        667,
+        1317,
+        722
+      ]
+    ]
+  },
+  "profile": {
+    "original": [
+      2772,
+      1848
+    ],
+    "sha256": "c7b90d4bb215a921467d2634f4d674c0a30368188a9347d38dd43bbc01e5f7c5",
+    "resized": [
+      1440,
+      960
+    ],
+    "crop": [
+      0,
+      0,
+      1440,
+      960
+    ],
+    "privacy_xyxy_inclusive": [
+      [
+        1352,
+        364,
+        1393,
+        391
+      ]
+    ]
+  },
+  "rear": {
+    "original": [
+      2085,
+      1390
+    ],
+    "sha256": "9515d1be026944a045a7c117d8e5273f6c246ff8c138ae4a8f6f7de48adb4648",
+    "resized": [
+      1440,
+      960
+    ],
+    "crop": [
+      0,
+      0,
+      1440,
+      960
+    ],
+    "privacy_xyxy_inclusive": [
+      [
+        315,
+        610,
+        448,
+        693
+      ],
+      [
+        233,
+        217,
+        278,
+        252
+      ]
+    ]
+  },
+  "lamp": {
+    "original": [
+      1573,
+      1258
+    ],
+    "sha256": "624bcb8c9ee4ba66dd34c2a0b6add348348669e9d4fa00a6f70539f67ddc119a",
+    "resized": [
+      1440,
+      1152
+    ],
+    "crop": [
+      0,
+      192,
+      1440,
+      1152
+    ],
+    "privacy_xyxy_inclusive": [
+      [
+        0,
+        869,
+        299,
+        963
+      ]
+    ]
+  }
+}
