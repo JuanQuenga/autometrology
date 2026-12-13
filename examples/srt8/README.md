@@ -82,6 +82,10 @@ autometrology masks examples/srt8/profile.jpg work/audit.png --ref examples/srt8
 
 The GLB uses meters with Y up. The supplied `mesh_frame` brings it into the front-axle frame in millimeters. This test uses the **unchanged red-car wheel pose** from that GLB. The silver renders above use the measured steering. The projected shape overlaps the trace by 96.80% before filling holes and 97.21% after filling them. The mean absolute edge distance for the filled silhouette is 3.57 px and the sill region is 5.28 px short on average. The manually outlined ground contact is uncertain in the shadows.
 
+## What happens below the handle?
+
+The [door depth study](../../docs/depth.md) follows one vertical line across the profile. Compare the [210 pairs of 3D points](depth-section.csv) with the [summary](depth-stats.json). Coordinates are in millimeters from the front axle, with positive Y to the right and Z up. The first three columns come from an Apple Depth Pro estimate registered to the camera. The last three are hits on the released GLB.
+
 ## Attribution
 
 Photographs © [OWS Photography](../../CREDITS.md#silver-srt8-photographs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), resized and masked. The lamp image was also cropped. Panels use additional crops, annotations, comparisons and perspective transforms. Original renders and annotations © Juan Quenga under the same license. See [credits](../../CREDITS.md) for original links, modifications and reuse terms.

@@ -1,5 +1,6 @@
 """A real gallery, a very narrow ellipse and independent checks of the fit."""
 
+import runpy
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,7 @@ from autometrology.calibrate import anchors, calibrate, rim, views
 from autometrology.cli import read
 from autometrology.optics import camera
 from autometrology.overlay import overlay
+from autometrology.triangulate import triangulate
 
 root = Path(__file__).resolve().parents[1]
 
@@ -79,6 +81,37 @@ def test_coverage_and_outer_contour():
     diff = masks.difference(image, ref, pred)
     assert diff.getpixel((4, 9)) == (33, 235, 221)
     assert diff.getpixel((5, 5)) == (255, 142, 40)
+
+
+def test_wheels_without_body():
+    spec = read(root / "examples/srt8/wheels-only.yaml")
+    assert all(not v.get("marks") for v in views(spec).values())
+    result = calibrate(spec)
+    assert max(result["rms_px"].values()) < 1.1
+    frames = views(result)
+    cameras = {key: camera(v["camera"]) for key, v in frames.items()}
+    track = {key: v["tracks"]["hemi_rh"] for key, v in frames.items()}
+    x, y, z = triangulate(cameras, track, tolerance=6)
+    assert (x, y, z) == pytest.approx((586, 923, 563), abs=5)
+
+
+def test_depth_transect():
+    example = runpy.run_path(str(root / "examples/srt8/depth_check.py"))
+    compare = example["compare"]
+    frame = views(read(root / "examples/srt8/calibrated.json"))["deck/profile"]
+    cam = camera(frame["camera"])
+    mesh = np.full((960, 1440), 7750.0)
+    mask = np.ones_like(mesh, dtype=bool)
+    mask[:, 0] = False
+    signed, curves, stats = compare(cam, mesh + 12, mesh, mask)
+    assert stats["median_abs_mm"] == stats["median_signed_mm"] == 12
+    assert np.isnan(signed[520, 9]) and signed[520, 10] == 12
+    assert curves["mesh"].shape == (210, 3)
+    assert np.all(np.diff(curves["mesh"][:, 2]) < 0)
+    assert compare(cam, mesh - 3, mesh, mask)[2]["median_signed_mm"] == -3
+    mask[580, example["COLUMN"]] = False
+    with pytest.raises(ValueError, match="transect"):
+        compare(cam, mesh, mesh, mask)
 
 
 def test_skill_and_notice():

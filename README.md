@@ -79,6 +79,14 @@ autometrology masks examples/srt8/profile.jpg work/audit.png --ref examples/srt8
 
 The raw coverage agrees over **96.80%** of the union. Filling enclosed holes brings the exterior silhouette to **97.21%**. The hand contour spans the openings between spokes. Ray tracing sees through them. The [report](examples/srt8/rays.json) keeps both measurements, plus local errors at the roof, deck, tire, nose and sill.
 
+### Does a single photo recover the door curve?
+
+![Registered depth from a photo, depth from the model, their differences and a vertical section through the front door](docs/images/profile-depth.png)
+
+Follow the white line down the front door. From 662 to 270 mm above the ground, the registered Apple Depth Pro estimate turns inward **19.1 mm**. Rays through the GLB give **53.4 mm**. The small bump on the cyan curve is the side molding. It nearly disappears in the estimate.
+
+The photo and the model represent different cars. This is a check on the method. [Recreate the comparison and inspect the section data →](docs/depth.md)
+
 ## Start another car
 
 Follow the [field guide](docs/your-car.md) for a first camera fit without a pre-existing mesh. The [reference](docs/reference.md) covers the YAML schema, optional COLMAP and depth workflows, mesh axes, Cycles rendering, normals, a comparison slider and a standalone inspection viewer.
