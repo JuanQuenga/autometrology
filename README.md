@@ -4,7 +4,9 @@
 
 [Run the example](#run-the-example) · [Measure your own car](docs/your-car.md) · [Command reference](docs/reference.md) · [Agent skill](SKILL.md) · [Chrysler source](https://github.com/JuanQuenga/chrysler-300c-srt8)
 
-![Photo of a silver Chrysler alongside the 2010 model rendered in the solved camera](docs/images/oblique.jpg)
+[![Demo: photos of a silver SRT8, the camera fit, a wipe from photo to model and an orbit around the model](docs/images/demo.webp)](docs/demo.mp4)
+
+[Watch in 1080p](docs/demo.mp4) · Photos by [OWS Photography](CREDITS.md#silver-srt8-photographs), CC BY 4.0. The photos and the model show two different SRT8s.
 
 A good silhouette can hide a flat door, a misplaced badge or an entire missing wheel. This toolkit gives you a way to find those errors. Start with a walkaround and a few known dimensions. Fit camera positions in millimeters, recover points shared across views, then check the mesh you build in Blender, SolidCraft or another editor.
 
