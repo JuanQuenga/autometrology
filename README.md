@@ -66,7 +66,7 @@ The rim face becomes a strip. Columns advance around the wheel and rows run from
 
 ### Check an actual exported mesh
 
-Download [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.1.0/SRT8.glb) into `work/`. Use the accelerated ray backend for this five-million-triangle assembly.
+Download [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.2.0/SRT8.glb) into `work/`. Use the accelerated ray backend for this five-million-triangle assembly.
 
 ```sh
 python -m pip install -e '.[ray]'
@@ -77,7 +77,7 @@ autometrology masks examples/srt8/profile.jpg work/audit.png --ref examples/srt8
 
 ![Orange shows regions only in the traced photo. Cyan shows excess geometry along the upper body.](docs/images/coverage.jpg)
 
-The raw coverage agrees over **96.80%** of the union. Filling enclosed holes brings the exterior silhouette to **97.21%**. The hand contour spans the openings between spokes. Ray tracing sees through them. The [report](examples/srt8/rays.json) keeps both measurements, plus local errors at the roof, deck, tire, nose and sill.
+The raw coverage agrees over **96.81%** of the union. Filling enclosed holes brings the exterior silhouette to **97.21%**. The hand contour spans the openings between spokes. Ray tracing sees through them. The [report](examples/srt8/rays.json) keeps both measurements, plus local errors at the roof, deck, tire, nose and sill.
 
 ### Does a single photo recover the door curve?
 

@@ -70,7 +70,7 @@ The RMS values describe reprojection of the marked controls. They do not measure
 
 ## Audit the released model
 
-Save [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.1.0/SRT8.glb) in `work/`. Use the `ray` extra for this mesh.
+Save [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.2.0/SRT8.glb) in `work/`. Use the `ray` extra for this mesh.
 
 ```sh
 autometrology verify work/solved.json work/SRT8.glb
@@ -80,7 +80,7 @@ autometrology masks examples/srt8/profile.jpg work/audit.png --ref examples/srt8
 
 ![The raw exported geometry compared to the trace in the photograph](../../docs/images/coverage.jpg)
 
-The GLB uses meters with Y up. The supplied `mesh_frame` brings it into the front-axle frame in millimeters. This test uses the **unchanged red-car wheel pose** from that GLB. The silver renders above use the measured steering. The projected shape overlaps the trace by 96.80% before filling holes and 97.21% after filling them. The mean absolute edge distance for the filled silhouette is 3.57 px and the sill region is 5.28 px short on average. The manually outlined ground contact is uncertain in the shadows.
+The GLB uses meters with Y up. The supplied `mesh_frame` brings it into the front-axle frame in millimeters. This test uses the **unchanged red-car wheel pose** from that GLB. The silver renders above use the measured steering. The projected shape overlaps the trace by 96.81% before filling holes and 97.21% after filling them. The mean absolute edge distance for the filled silhouette is 3.56 px and the sill region is 5.28 px short on average. The manually outlined ground contact is uncertain in the shadows.
 
 ## What happens below the handle?
 

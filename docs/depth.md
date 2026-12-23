@@ -16,11 +16,11 @@ The photograph shows a **silver LX**. The mesh represents **a red 2010**. The sa
 
 Between heights of 662 and 270 mm, the registered estimate moves **19.1 mm inward** and the traced surface moves **53.4 mm inward**. The separate [fixed-X section](https://github.com/JuanQuenga/chrysler-300c-srt8/blob/main/docs/validation/door-section.csv) samples the authored skin at 2220 mm from the nose and gives 50.8 mm. The image transect is a different cut and also includes the bright molding.
 
-The [statistics](../examples/srt8/depth-stats.json) cover 350,842 pixels. The median absolute disagreement is 38.1 mm. The 90th percentile is 97.5 mm. Differences in camera fit, steering, tires, trim, estimated depth and geometry all contribute. These numbers cannot establish a manufacturing tolerance.
+The [statistics](../examples/srt8/depth-stats.json) cover 350,842 pixels. The median absolute disagreement is 38.3 mm. The 90th percentile is 97.8 mm. Differences in camera fit, steering, tires, trim, estimated depth and geometry all contribute. These numbers cannot establish a manufacturing tolerance.
 
 ## Reproduce it
 
-Use Python 3.11 in a virtual environment. Start at the autometrology checkout root. Download the car's [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.1.0/SRT8.glb) as `work/SRT8.glb`. Obtain the [Depth Pro checkpoint](https://huggingface.co/apple/DepthPro-hf) under its own terms. The local directory needs `config.json`, `preprocessor_config.json` and `model.safetensors`. The example reads local files only. No weights are distributed here.
+Use Python 3.11 in a virtual environment. Start at the autometrology checkout root. Download the car's [SRT8.glb](https://github.com/JuanQuenga/chrysler-300c-srt8/releases/download/v0.2.0/SRT8.glb) as `work/SRT8.glb`. Obtain the [Depth Pro checkpoint](https://huggingface.co/apple/DepthPro-hf) under its own terms. The local directory needs `config.json`, `preprocessor_config.json` and `model.safetensors`. The example reads local files only. No weights are distributed here.
 
 ```sh
 python -m pip install -e '.[depth,ray]' 'transformers==4.56.2'

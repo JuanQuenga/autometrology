@@ -1,8 +1,8 @@
 {
   "pixels": 350842,
-  "median_abs_mm": 38.08178220313448,
-  "p90_abs_mm": 97.45928366370673,
-  "median_signed_mm": 4.893830069107935,
+  "median_abs_mm": 38.303746586100715,
+  "p90_abs_mm": 97.83524413645677,
+  "median_signed_mm": 4.893143967765354,
   "column": 823,
   "estimate_inward_mm": 19.1012561242228,
   "mesh_inward_mm": 53.361767722579884
